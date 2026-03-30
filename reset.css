@@ -82,4 +82,6 @@ body {
  	line-height: 1.05;
  	box-sizing: border-box;
  	overflow: hidden;
+	word-break: break-word;
+	overflow-wrap: break-word;
  }

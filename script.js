@@ -20,6 +20,9 @@ function fetchContent() {
     API_URL,
     authHeader,
     function (data) {
+      var hasText = !!(data && data.text);
+      var hasImage = !!(data && data.contentUrl);
+      applyLayout(hasText, hasImage);
       renderText(data);
       renderImage(data, authHeader);
     },
@@ -125,17 +128,15 @@ function requestImageAsDataUrl(url, authHeader, onSuccess, onFailure) {
 
 function renderText(data) {
   var textEl = document.getElementById("text");
-  var text = DEFAULT_TEXT;
 
-  if (!textEl) {
+  if (!textEl || !(data && data.text)) {
+    isTextReady = true;
+    showContentIfReady();
+    fitText();
     return;
   }
 
-  if (data && data.text) {
-    text = String(data.text).replace(/\n/g, "<br>");
-  }
-
-  textEl.innerHTML = text;
+  textEl.innerHTML = String(data.text).replace(/\n/g, "<br>");
   fitText();
   isTextReady = true;
   showContentIfReady();
@@ -143,7 +144,8 @@ function renderText(data) {
 
 function renderImage(data, authHeader) {
   if (!data || !data.contentUrl) {
-    setDefaultImage();
+    isImageReady = true;
+    showContentIfReady();
     return;
   }
 
@@ -159,9 +161,31 @@ function renderImage(data, authHeader) {
   );
 }
 
+function applyLayout(hasText, hasImage) {
+  var imgWrap = document.getElementById("imgWrap");
+  var textBox = document.querySelector(".text-box");
+
+  if (!hasImage) {
+    if (imgWrap) imgWrap.style.visibility = "hidden";
+  }
+  if (!hasText && hasImage) {
+    if (textBox) textBox.style.visibility = "hidden";
+  }
+}
+
 function renderFallback() {
-  renderText(null);
-  setDefaultImage();
+  var textEl = document.getElementById("text");
+
+  applyLayout(false, false);
+
+  if (textEl) {
+    textEl.innerHTML = DEFAULT_TEXT;
+    fitText();
+  }
+
+  isTextReady = true;
+  isImageReady = true;
+  showContentIfReady();
 }
 
 function setDefaultImage() {
