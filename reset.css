@@ -1,0 +1,85 @@
+ /* ===== base ===== */
+html,
+body {
+	margin: 0;
+	height: 100%;
+	font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+ 	overflow: hidden;
+ }
+
+ body.is-ready {
+ 	background: #f0f0f0;
+ }
+
+ /* ===== layout ===== */
+ .preview-col {
+ 	height: 90vh;
+ 	width: 100%;
+ 	display: flex;
+ 	flex-direction: column;
+ 	align-items: center;
+ 	margin-top: 5vh;
+ 	margin-bottom: 5vh;
+ }
+
+ body:not(.is-ready) .preview-col {
+ 	opacity: 0;
+ 	visibility: hidden;
+ }
+
+ /* ===== image area ===== */
+ .img-wrap {
+ 	width: 70vw;
+ 	height: 70vh;
+ 	min-width: 0;
+ 	min-height: 0;
+ 	display: flex;
+ 	align-items: center;
+ 	justify-content: center;
+ 	overflow: hidden;
+ 	margin-bottom: 5vh;
+ }
+
+ .img-wrap img {
+ 	display: block;
+ 	width: auto;
+ 	height: auto;
+ 	max-height: 100%;
+ 	object-fit: contain;
+ }
+
+ .fit-width img {
+ 	width: 100%;
+ }
+
+ .fit-height img {
+ 	height: 100%;
+ }
+
+ /* ===== text box ===== */
+ .text-box {
+ 	width: 80vw;
+ 	height: 20vh;
+ 	padding: 24px;
+ 	background: #fff;
+ 	border-radius: 8px;
+ 	display: flex;
+ 	align-items: center;
+ 	justify-content: center;
+ 	overflow: hidden;
+ }
+
+ .text-box .txt {
+ 	width: 100%;
+ 	max-width: calc(100% - 24px);
+ 	max-height: 100%;
+ 	white-space: pre-wrap;
+ 	text-align: center;
+ 	font-weight: 500;
+ 	line-height: 1.05;
+ 	box-sizing: border-box;
+ 	overflow: hidden;
+ }
